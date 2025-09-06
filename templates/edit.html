@@ -1,0 +1,117 @@
+{% extends 'layout/app.html' %}
+
+{% load static %}
+{% block stylesheet %}
+    <style>
+        .bd-example {
+            padding: 1.5rem;
+            margin-right: 0;
+            margin-left: 0;
+            border-width: 1px;
+            border-top-left-radius: .25rem;
+            border-top-right-radius: .25rem;
+        }
+        .bd-example {
+            position: relative;
+            padding: 1rem;
+            margin: 1rem -.75rem 0;
+            border: solid #dee2e6;
+            border-width: 1px;
+        }
+        .errorlist {
+            color: #dc3545;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 0.875rem;
+        }
+    </style>
+{% endblock %}
+{% block body %}
+    <div class="container-fluid px-4">
+        <h1 class="mt-4">Edit CRUD</h1>
+        <ol class="breadcrumb mb-4">
+            <li class="breadcrumb-item"><a href="{% url 'index' %}">Dashboard</a></li>
+            <li class="breadcrumb-item active">Edit CRUD</li>
+        </ol>
+        <div class="bd-example">
+            {% if form.errors %}
+                <div class="alert alert-danger">
+                    <h6>Please correct the following errors:</h6>
+                    {{ form.errors }}
+                </div>
+            {% endif %}
+            
+            <form method="POST">
+                {% csrf_token %}
+                <div class="row mb-3">
+                    <div class="col">
+                        <div class="form-floating mb-3 mb-md-0">
+                            {{ form.firstname }}
+                            <label for="{{ form.firstname.id_for_label }}">Enter First name</label>
+                            {% if form.firstname.errors %}
+                                <div class="errorlist">{{ form.firstname.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="form-floating">
+                            {{ form.lastname }}
+                            <label for="{{ form.lastname.id_for_label }}">Enter Last name</label>
+                            {% if form.lastname.errors %}
+                                <div class="errorlist">{{ form.lastname.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col">
+                        <div class="form-floating mb-3 mb-md-0">
+                            {{ form.description }}
+                            <label for="{{ form.description.id_for_label }}">Enter Description</label>
+                            {% if form.description.errors %}
+                                <div class="errorlist">{{ form.description.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="form-floating">
+                            {{ form.mobile_number }}
+                            <label for="{{ form.mobile_number.id_for_label }}">Enter Mobile Number</label>
+                            {% if form.mobile_number.errors %}
+                                <div class="errorlist">{{ form.mobile_number.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col">
+                        <div class="form-floating mb-3 mb-md-0">
+                            {{ form.date }}
+                            <label for="{{ form.date.id_for_label }}">Enter Emp Date</label>
+                            {% if form.date.errors %}
+                                <div class="errorlist">{{ form.date.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="form-floating">
+                            {{ form.location }}
+                            <label for="{{ form.location.id_for_label }}">Enter Location</label>
+                            {% if form.location.errors %}
+                                <div class="errorlist">{{ form.location.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4 mb-0">
+                    <div class="d-grid">
+                        <button class="btn btn-primary btn-block" type="submit">Update</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}
+{% block javascript %}
+{% endblock %}
